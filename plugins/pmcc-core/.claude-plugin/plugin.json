@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "pmcc-core",
+  "version": "0.1.4",
+  "description": "PM 과 대화하며 일하는 방식(PMCC)의 바로 돌아가는 최소판 — 이슈 파일·위임 관문(이슈ID·미정산 3건 브레이크)·담당 결과 자동 보관·발견을 후보로 쌓기·안전 가드·자가진단 + 조사(scout)·구현(builder)·검증(verifier) 담당 + 팀용 헌법 주입. 따로 만든 PM 폴더에서만 일한다(/pmcc-core:setup).",
+  "author": {
+    "name": "udawon"
+  },
+  "keywords": [
+    "pmcc",
+    "pm",
+    "orchestrator",
+    "delegation",
+    "issues"
+  ]
+}

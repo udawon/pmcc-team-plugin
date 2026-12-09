@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "pmcc-team",
+  "owner": {
+    "name": "udawon"
+  },
+  "description": "PM 과 대화하며 일하는 방식(PMCC) 팀 공유본 — 바로 돌아가는 최소판(pmcc-core). 이슈 추적기는 공개 저장소(udawon/claude-issue-tracker)에서 따로 받는다.",
+  "metadata": {
+    "pluginRoot": "./plugins"
+  },
+  "plugins": [
+    {
+      "name": "pmcc-core",
+      "source": "./plugins/pmcc-core",
+      "description": "PM 작업 방식 최소판 — 작업 규칙(헌법) 주입 · 이슈 · 조사·구현·검증 담당 · 결과 자동 보관 · 발견 후보 · 안전 가드. PM 폴더(.pmcc/config.json)에서만 일한다. 옵트인."
+    }
+  ]
+}

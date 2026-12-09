@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+# 비밀값·개인 설정이 실수로 실리지 않게 (2026-12-04)
+.env
+.env.*
+.claude/settings.local.json
