@@ -134,11 +134,13 @@ git 은 플러그인 저장소를 받을 때 씁니다. 위 파이썬과 같은 
 git ls-remote https://github.com/udawon/pmcc-team-plugin.git
 ```
 
-글자와 숫자가 섞인 줄이 몇 줄 나오면 됩니다. 로그인 없이 이렇게 나와야 정상입니다.
-아이디를 묻는 줄(`Username for 'https://github.com':`)이 나오면 **Control 키와 C 를 함께 눌러 멈추고** 화면을 관리자에게 보내 주십시오.
-공개 저장소는 아이디를 묻지 않습니다. 주소가 틀렸거나 저장소가 아직 공개되지 않았을 수 있습니다.
+글자와 숫자가 섞인 긴 묶음 뒤에 `HEAD` 와 `refs/heads/main` 이 적힌 줄이 나오면 됩니다. 로그인 없이 이렇게 나와야 정상입니다.
+아이디를 묻는 줄(`Username for 'https://github.com':`)이 나오면 **Control 키와 C 를 함께 눌러 멈춥니다.**
+공개 저장소는 아이디를 묻지 않습니다. 주소가 틀려도 이 줄이 나옵니다(없는 주소로 시험해 확인 · 2026-12-14).
+명령 속 주소가 위와 글자 하나까지 같은지 확인하고 다시 넣어 보십시오. 그래도 나오면 화면을 관리자에게 보내 주십시오.
 
-- 확인하지 못한 것: 공개 저장소 주소로 로그인 없이 받는 화면. 저장소를 공개로 올린 뒤 관리자가 GitHub 로그인이 없는 맥에서 확인하고 이 글을 고칩니다.
+- 확인한 것: 저장소를 공개한 직후(2026-12-09)와 2026-12-14 에 관리자 맥에서 GitHub 로그인 정보를 쓰지 않게 막은 git 으로 이 명령을 넣었습니다.
+  아이디를 묻지 않고 `HEAD` 와 `refs/heads/main` 두 줄이 나왔습니다. 명령 결과로 확인한 것이고, GitHub 로그인이 없는 다른 맥에서 사람이 직접 본 것은 아닙니다.
 
 ## 1단계: PM 폴더 만들기
 
@@ -173,9 +175,12 @@ claude plugin install pmcc-core@pmcc-team --scope project
 ✔ Successfully installed plugin: pmcc-core@pmcc-team (scope: project)
 ```
 
+공개한 직후(2026-12-09)에는 관리자 맥에서 설정을 비워 따로 띄운 Claude Code 로 두 명령을 넣었습니다. 둘 다 성공으로 끝났고, 설치 목록(`claude plugin list`)에 pmcc-core 가 켜져 있었습니다.
+이때는 명령 결과로 확인했고, GitHub 로그인이 없는 다른 맥에서 사람이 직접 본 것은 아닙니다.
+
 **`✔ Successfully …` 가 보여야 성공입니다.** `✘` 표시나 `Failed` 가 보이면 실패입니다. 실패 화면에 Error 라는 낱말이 없을 수도 있습니다.
 실패하면 `✘ Failed to add marketplace: …` 로 시작하는 긴 글이 나옵니다(2026-12-04 실제 화면의 첫머리).
-실패 글에 `authentication failed` 가 있으면 저장소 주소가 틀렸거나 저장소가 아직 공개되지 않은 것일 수 있습니다.
+실패 글에 `authentication failed` 가 있으면 첫 줄의 저장소 주소가 글자 하나까지 맞는지 확인합니다.
 [저장소 확인](#저장소에-닿는지-확인)을 다시 해 보고, 그래도 안 되면 화면을 관리자에게 보내 주십시오. 공개 저장소로 받을 때 이 글이 실제로 어떻게 나오는지는 아직 확인하지 못했습니다.
 그 밖의 실패도 화면을 그대로 관리자에게 보내 주십시오.
 `--scope project` 는 **이 PM 폴더에만** 설치한다는 뜻입니다. 다른 폴더의 Claude Code 에는 영향이 없습니다.
@@ -308,7 +313,7 @@ PM 폴더 안의 하위 폴더도 마찬가지입니다. 하위 폴더에서 열
 claude plugin list
 ```
 
-`pmcc-core@pmcc-team` 아래 `Version: 0.1.4` 처럼 판번호가 보입니다.
+`pmcc-core@pmcc-team` 아래 `Version: 0.1.5` 처럼 판번호가 보입니다.
 판마다 바뀐 점은 [plugins/pmcc-core/CHANGELOG.md](plugins/pmcc-core/CHANGELOG.md) 에 있습니다.
 
 받는 법입니다. Claude Code 가 열려 있으면 `/exit` 로 먼저 닫습니다. 그다음 터미널에서 한 줄씩 입력합니다.
@@ -330,15 +335,15 @@ claude plugin update pmcc-core@pmcc-team --scope project
 ```
 ```
 Checking for updates for plugin "pmcc-core@pmcc-team" at project scope…
-✔ Plugin "pmcc-core" updated from 0.1.4 to 0.1.5 for scope project (/Users/<내 이름>/PM). Restart to apply changes.
+✔ Plugin "pmcc-core" updated from 0.1.5 to 0.1.6 for scope project (/Users/<내 이름>/PM). Restart to apply changes.
 ```
 
-이미 새 판이면 `✔ pmcc-core is already at the latest version (0.1.4).` 처럼 나옵니다. 할 일이 없습니다.
+이미 새 판이면 `✔ pmcc-core is already at the latest version (0.1.5).` 처럼 나옵니다. 할 일이 없습니다.
 받은 뒤에는 `claude` 를 다시 엽니다. 다시 열어야 새 판이 켜집니다.
 
 - 확인한 것: 실제 GitHub 주소로 받은 장터에서 두 명령이 `✔ Successfully updated marketplace: pmcc-team` 과 「이미 최신」 글을 내는 것(2026-12-04 시험용 맥 · 공개로 옮기기 전 · 로그인한 상태).
   판이 바뀌는 화면은 내 맥 안의 폴더 주소로 만든 장터에서 확인했습니다. 그 방식에서는 「read from its folder」라는 줄이 한 줄 더 나옵니다. 위 화면에서는 뺐습니다.
-- 확인하지 못한 것: 공개 저장소 주소로 로그인 없이 받는 화면. GitHub 주소로 받은 장터에서 판이 실제로 바뀌는 화면(0.1.4 → 0.1.5). 새 판을 처음 낼 때 한 사람이 해 보고 이 글을 고칩니다.
+- 확인하지 못한 것: 공개 저장소에서 로그인 없이 새 판을 받는 화면(2026-12-09 에는 2단계 설치까지만 확인했습니다). GitHub 주소로 받은 장터에서 판이 실제로 바뀌는 화면(0.1.5 → 0.1.6). 다음 새 판을 낼 때 한 사람이 해 보고 이 글을 고칩니다.
 - 받기가 `✘ Failed to update marketplace(s): …` 로 실패해도 이미 받은 판은 그대로 켜져 있습니다(2026-12-04 확인).
   [저장소 확인](#저장소에-닿는지-확인)을 해 보고, 그래도 안 되면 화면을 관리자에게 보내 주십시오.
 

@@ -348,16 +348,16 @@
       <div class="field"><span class="label">따라 칠 명령</span> 읽기만 하고 아무것도 받지 않는 명령입니다.
         <div class="cmd"><code data-cmd data-tpl="git ls-remote https://github.com/{REPO}.git">git ls-remote https://github.com/<span class="slot">저장소 주소</span>.git</code><button type="button" class="copy">복사</button></div><p class="copy-help"></p>
       </div>
-      <div class="field"><span class="label">보일 화면 <span class="badge guess">아직 못 봄</span></span>
-        글자와 숫자가 섞인 줄이 몇 줄 나오면 됩니다. 로그인 없이 이렇게 나와야 정상입니다.
+      <div class="field"><span class="label">보일 화면 <span class="badge real">시험에서 확인</span></span>
+        글자와 숫자가 섞인 긴 묶음 뒤에 <code>HEAD</code> 와 <code>refs/heads/main</code> 이 적힌 줄이 나오면 됩니다. 로그인 없이 이렇게 나와야 정상입니다.
       </div>
       <div class="field"><span class="label">허락 창</span>뜨지 않습니다. 아이디나 비밀번호도 묻지 않아야 합니다.</div>
       <div class="field"><span class="label">어디까지 확인했나</span>
-        공개 저장소 주소로 로그인 없이 받는 화면은 아직 못 봤습니다. 저장소를 공개로 올린 뒤 관리자가 GitHub 로그인이 없는 맥에서 확인하고 이 카드를 고칩니다.
+        저장소를 공개한 직후(2026-12-09)와 2026-12-14 에 관리자 맥에서 GitHub 로그인 정보를 쓰지 않게 막은 git 으로 이 명령을 넣었습니다. 아이디를 묻지 않고 <code>HEAD</code> 와 <code>refs/heads/main</code> 두 줄이 나왔습니다. 명령 결과로 확인한 것이고, GitHub 로그인이 없는 다른 맥에서 사람이 직접 본 것은 아닙니다.
       </div>
       <details><summary>막히면</summary>
         <ul class="tight">
-          <li>아이디를 묻는 줄(<code>Username for 'https://github.com':</code>)이 나오면 <b>Control 키와 C 를 함께 눌러</b> 멈추고 화면을 관리자에게 보내 주세요. 공개 저장소는 아이디를 묻지 않습니다. 주소가 틀렸거나 저장소가 아직 공개되지 않았을 수 있습니다.</li>
+          <li>아이디를 묻는 줄(<code>Username for 'https://github.com':</code>)이 나오면 <b>Control 키와 C 를 함께 눌러</b> 멈춥니다. 공개 저장소는 아이디를 묻지 않습니다. 주소가 틀려도 이 줄이 나옵니다(없는 주소로 시험해 확인 · 2026-12-14). 명령 속 주소가 글자 하나까지 맞는지 확인하고 다시 넣어 보세요. 그래도 나오면 화면을 관리자에게 보내 주세요.</li>
           <li><code>command not found</code> 가 나오면 git 이 없는 것입니다. 3번 카드로 돌아갑니다.</li>
         </ul>
       </details>
@@ -404,12 +404,13 @@
         <pre class="screen">✔ Successfully added marketplace: pmcc-team (declared in project settings)</pre>
         <pre class="screen">✔ Successfully installed plugin: pmcc-core@pmcc-team (scope: project)</pre>
         <b><code>✔ Successfully …</code> 가 보여야 성공입니다.</b> <code>✘</code> 표시나 <code>Failed</code> 가 보이면 실패입니다. 실패 화면에 Error 라는 낱말이 없을 수도 있습니다.
+        <p class="note">공개한 직후(2026-12-09)에는 관리자 맥에서 설정을 비워 따로 띄운 Claude Code 로 두 명령을 넣었습니다. 둘 다 성공으로 끝났고, 설치 목록(<code>claude plugin list</code>)에 pmcc-core 가 켜져 있었습니다. 이때는 명령 결과로 확인했고, GitHub 로그인이 없는 다른 맥에서 사람이 직접 본 것은 아닙니다.</p>
       </div>
       <div class="field"><span class="label">허락 창</span>뜨지 않았습니다. 아이디나 비밀번호도 묻지 않습니다. 잘 안 되면 묻는 대신 실패 글이 나옵니다(아래 「막히면」).</div>
       <details><summary>막히면</summary>
         <ul class="tight">
           <li>실패하면 <code>✘ Failed to add marketplace: …</code> 로 시작하는 긴 글이 나옵니다(2026-12-04 실제 화면의 첫머리).
-            실패 글에 <code>authentication failed</code> 가 있으면 저장소 주소가 틀렸거나 저장소가 아직 공개되지 않은 것일 수 있습니다. <b>4번 카드</b>의 확인 명령을 다시 넣어 보고, 그래도 안 되면 화면을 관리자에게 보내 주세요. 공개 저장소로 받을 때 이 글이 실제로 어떻게 나오는지는 아직 확인하지 못했습니다.</li>
+            실패 글에 <code>authentication failed</code> 가 있으면 첫 줄의 저장소 주소가 글자 하나까지 맞는지 확인합니다. <b>4번 카드</b>의 확인 명령을 다시 넣어 보고, 그래도 안 되면 화면을 관리자에게 보내 주세요. 공개 저장소로 받을 때 이 글이 실제로 어떻게 나오는지는 아직 확인하지 못했습니다.</li>
           <li>그 밖의 실패(<code>✘</code> 나 <code>Failed</code>)는 화면을 그대로 관리자에게 보내 주세요.</li>
         </ul>
       </details>
@@ -659,7 +660,7 @@ Run claude again and choose Yes, or run it in another folder.</pre>
       <h3>지금 판 보기와 새 판 받기</h3>
       <div class="field"><span class="label">지금 쓰는 판 보기 (PM 폴더의 터미널에서)</span>
         <div class="cmd"><code data-cmd>claude plugin list</code><button type="button" class="copy">복사</button></div><p class="copy-help"></p>
-        <code>pmcc-core@pmcc-team</code> 아래 <code>Version: 0.1.4</code> 처럼 판번호가 보입니다. 판마다 바뀐 점은 저장소의 <code>plugins/pmcc-core/CHANGELOG.md</code> 에 있습니다.
+        <code>pmcc-core@pmcc-team</code> 아래 <code>Version: 0.1.5</code> 처럼 판번호가 보입니다. 판마다 바뀐 점은 저장소의 <code>plugins/pmcc-core/CHANGELOG.md</code> 에 있습니다.
       </div>
       <div class="field"><span class="label">받기 (세 줄을 하나씩)</span>
         Claude Code 가 열려 있으면 <code>/exit</code> 로 먼저 닫습니다. 그다음 터미널에서:
@@ -671,12 +672,12 @@ Run claude again and choose Yes, or run it in another folder.</pre>
         새 판을 받으면 두 명령의 마지막 줄이 이렇게 나옵니다. 판번호는 그때그때 다릅니다.
         <pre class="screen">✔ Successfully updated marketplace: pmcc-team</pre>
         <pre class="screen">Checking for updates for plugin "pmcc-core@pmcc-team" at project scope…
-✔ Plugin "pmcc-core" updated from 0.1.4 to 0.1.5 for scope project (/Users/&lt;내 이름&gt;/PM). Restart to apply changes.</pre>
-        이미 새 판이면 <code>✔ pmcc-core is already at the latest version (0.1.4).</code> 처럼 나옵니다. 할 일이 없습니다.
+✔ Plugin "pmcc-core" updated from 0.1.5 to 0.1.6 for scope project (/Users/&lt;내 이름&gt;/PM). Restart to apply changes.</pre>
+        이미 새 판이면 <code>✔ pmcc-core is already at the latest version (0.1.5).</code> 처럼 나옵니다. 할 일이 없습니다.
       </div>
       <div class="field"><span class="label">그다음</span><code>claude</code> 를 다시 엽니다. 다시 열어야 새 판이 켜집니다.</div>
       <div class="field"><span class="label">받기가 실패하면</span><code>✘ Failed to update marketplace(s): …</code> 로 시작하고 글 안에 <code>authentication failed</code> 가 있어도 이미 받은 판은 그대로 켜져 있습니다 <span class="badge real">시험에서 확인</span>. 4번 카드의 확인 명령을 넣어 보고, 그래도 안 되면 화면을 관리자에게 보내 주세요.</div>
-      <p class="note">실제 GitHub 주소로 받은 장터에서 두 명령이 <code>✔ Successfully updated marketplace: pmcc-team</code> 과 「이미 최신」 글을 내는 것을 확인했습니다(2026-12-04 시험용 맥 · 공개로 옮기기 전 · 로그인한 상태). 판이 바뀌는 화면은 내 맥 안의 폴더 주소로 만든 장터에서 판을 올려 확인했고, 그 방식에서만 나오는 「read from its folder」 한 줄은 뺐습니다. 공개 저장소 주소로 로그인 없이 받는 화면과, GitHub 주소로 받은 장터에서 판이 실제로 바뀌는 화면(0.1.4 → 0.1.5)은 아직 못 봤습니다.</p>
+      <p class="note">실제 GitHub 주소로 받은 장터에서 두 명령이 <code>✔ Successfully updated marketplace: pmcc-team</code> 과 「이미 최신」 글을 내는 것을 확인했습니다(2026-12-04 시험용 맥 · 공개로 옮기기 전 · 로그인한 상태). 판이 바뀌는 화면은 내 맥 안의 폴더 주소로 만든 장터에서 판을 올려 확인했고, 그 방식에서만 나오는 「read from its folder」 한 줄은 뺐습니다. 공개 저장소에서 로그인 없이 새 판을 받는 화면(2026-12-09 에는 6번 카드의 설치까지만 확인했습니다)과, GitHub 주소로 받은 장터에서 판이 실제로 바뀌는 화면(0.1.5 → 0.1.6)은 아직 못 봤습니다.</p>
     </article>
   </section>
 
@@ -771,7 +772,7 @@ Run claude again and choose Yes, or run it in another folder.</pre>
       <li>설정 파일(<code>.pmcc/config.json</code>)은 직접 열지 마세요. 쉼표 하나만 틀려도 설정을 못 읽습니다. 설정은 PM 에게 말로 시키세요.</li>
       <li>노트 폴더가 없으면 노트 폴더 위치를 아예 말하지 마세요. 빈칸으로 정해지면 PM 폴더 쓰기가 전부 막힙니다. 그렇게 됐다면 PM 에게 「노트 폴더 위치 실수 되돌려 줘」라고 하세요.</li>
       <li>안전장치가 막을 때 나오는 안내문의 오차단 신고 명령은 팀원 PM 폴더에 없는 경로입니다. 다음 판에서 고칩니다. 그 사이에는 「방금 막힌 것 오차단이야」라고 말하세요.</li>
-      <li>6번 카드의 설치는 실제 GitHub 주소로 확인했습니다(2026-12-04 · 공개로 옮기기 전 · 로그인한 상태). 공개 저장소로 옮긴 뒤 로그인 없이 받는 것은 아직 확인하지 못했습니다. <code>✘</code> 표시나 <code>Failed</code> 가 보이면 화면을 관리자에게 보내 주세요.</li>
+      <li>6번 카드의 설치는 실제 GitHub 주소로 확인했습니다(2026-12-04 · 공개로 옮기기 전 · 로그인한 상태). 공개한 직후(2026-12-09)에는 관리자 맥에서 로그인 없이 받아지는 것을 명령 결과로 확인했습니다. GitHub 로그인이 없는 다른 맥에서 사람이 직접 본 것은 아닙니다. <code>✘</code> 표시나 <code>Failed</code> 가 보이면 화면을 관리자에게 보내 주세요.</li>
       <li>Claude Code 는 PM 폴더 자체에서만 이 기능을 싣습니다. PM 폴더 안의 하위 폴더에서는 실리지 않습니다.</li>
     </ul>
     <p>다른 한계와 확인하지 못한 것은 저장소의 <a href="docs/known-limits.md">docs/known-limits.md</a> 에 쉬운 말로 적혀 있습니다. 이 매뉴얼 파일만 따로 받았다면, 저장소를 받은 뒤 그 파일을 여세요.</p>
